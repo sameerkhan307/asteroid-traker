@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asteroid Tracker — Near-Earth Objects</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <!-- simple geometric mark -->
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="white" stroke-width="1.2"/>
+            <path d="M4 12c4 0 6-6 12-6" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">ASTROTRACK</div>
+          <div class="brand-sub">Near-Earth Object Tracker</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Missions</a>
+        <a href="#" class="nav-link">Data</a>
+        <a href="#" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>Track Near-Earth Asteroids</h1>
+          <p>Fetch real-time Near-Earth Object data from NASA and visualize close approaches. Select a date to start.</p>
+
+          <div class="controls">
+            <input type="date" id="dateInput" class="date-input" aria-label="Select date">
+            <button id="fetchBtn" class="btn" onclick="getAsteroids()">Fetch Data</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="stats">
+            <div><span class="stat-number" id="countAsteroids">—</span><br><span class="stat-label">Asteroids</span></div>
+            <div><span class="stat-number" id="closestDistance">—</span><br><span class="stat-label">Closest (km)</span></div>
+            <div><span class="stat-number" id="largestSize">—</span><br><span class="stat-label">Largest (m)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container content-grid">
+      <div class="left-col">
+        <div id="asteroidData" class="cards-grid" aria-live="polite"></div>
+      </div>
+
+      <aside class="right-col">
+        <div class="card chart-card">
+          <h3>Distance (km) — Chart</h3>
+          <button id="filterBtn" style="margin-bottom:8px;">Show Hazardous Only</button>
+          <canvas id="asteroidChart" height="240"></canvas>
+        </div>
+
+        <div class="card info-card">
+          <h4>How it works</h4>
+          <p>This app uses the NASA NEO Feed API to fetch near-Earth object data for a selected date and displays size, speed and miss distance.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> AstroTrack</div>
+      <div class="footer-links">
+        <a href="#" class="muted">Privacy</a>
+        <a href="#" class="muted">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Update footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Helper functions for updating stats
+    window.astroUI = {
+      setStats: ({count, closest, largest}) => {
+        if (document.getElementById('countAsteroids')) document.getElementById('countAsteroids').textContent = count ?? '—';
+        if (document.getElementById('closestDistance')) document.getElementById('closestDistance').textContent = closest ?? '—';
+        if (document.getElementById('largestSize')) document.getElementById('largestSize').textContent = largest ?? '—';
+      }
+    };
+  </script>
+
+  <!-- Main JS -->
+  <script src="script.js"></script>
+</body>
+</html>
